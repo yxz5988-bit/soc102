@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOC 102 · Contemporary Sociological Theory 学习站</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1f2430;--mute:#667085;--line:#e3dfd5;--acc:#2a5db0;--acc2:#b8860b;--ok:#1d7a46;--bad:#b3261e;--soft:#eef3fb}
+@media(prefers-color-scheme:dark){:root{--bg:#14161b;--card:#1d2027;--ink:#e8e6e1;--mute:#9aa3b2;--line:#2e333d;--acc:#7fa8ee;--acc2:#e0b34a;--ok:#5fc48a;--bad:#f08a80;--soft:#222a38}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 4px;flex-wrap:wrap}
+h1{font-size:18px;margin:0;line-height:1.3}
+h1 small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+nav{display:flex;gap:4px;overflow-x:auto;padding:6px 0 0}
+nav button{border:0;background:none;color:var(--mute);font:inherit;font-size:15px;padding:8px 12px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav button.on{color:var(--acc);border-color:var(--acc);font-weight:600}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{border:0;background:none;color:var(--mute);font:inherit;font-size:13px;padding:4px 10px;cursor:pointer}
+.lang button.on{background:var(--acc);color:#fff}
+main{padding:20px 0 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 16px}
+h2{font-size:22px;margin:0 0 6px;line-height:1.35}
+h3{font-size:17px;margin:18px 0 6px}
+.mute{color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:12px;background:var(--soft);color:var(--acc);border-radius:99px;padding:1px 10px;margin-right:6px}
+.note{border-left:4px solid var(--acc2);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;font-size:14px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ucard{cursor:pointer;margin:0;transition:border-color .15s}
+.ucard:hover{border-color:var(--acc)}
+.ucard b{display:block;font-size:16px}
+.bar{height:6px;background:var(--line);border-radius:9px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok)}
+details{border-top:1px solid var(--line);padding:10px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600}
+summary span{font-weight:400;color:var(--mute);font-size:14px}
+.zh{color:var(--mute)}
+body.en .zh,body.zhonly .en{display:none}
+body.zhonly .zh{color:var(--ink)}
+dl{margin:0}
+dt{font-weight:600;margin-top:10px}
+dd{margin:0 0 4px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;padding:8px 16px;border-radius:8px;cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+select{font:inherit;font-size:15px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+.flash{min-height:230px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;user-select:none}
+.flash .t{font-size:24px;font-weight:700;line-height:1.3}
+.flash .who{font-size:13px;color:var(--acc)}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.right{border-color:var(--ok);background:rgba(29,122,70,.12)}
+.opt.wrong{border-color:var(--bad);background:rgba(179,38,30,.1)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:500}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--ok)}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 40px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top">
+    <h1>SOC 102 · Contemporary Sociological Theory<small>当代社会学理论 · UCLA Winter 2027 · Prof. Mark Jepson</small></h1>
+    <div class="lang" id="lang"><button data-l="">双语</button><button data-l="en">EN</button><button data-l="zhonly">中文</button></div>
+  </div>
+  <nav id="nav"></nav>
+</div></header>
+<main class="wrap" id="main"></main>
+<footer>个人学习笔记，非课程官方材料。摘要为自己的话概括，考试请以教授讲课与原文为准。进度仅保存在本机浏览器。</footer>
+
+<script>
+/* ---------- DATA ---------- */
+const UNITS=[
+{id:"intro",en:"Mapping the Field",zh:"导论：当代理论的版图",ritzer:"Ritzer & Goodman, Ch. 2 — A Historical Sketch of Sociological Theory: The Later Years",
+ sumEn:"Contemporary theory grew out of early American sociology (the Chicago School), the mid-century dominance of Parsons's structural functionalism at Harvard, and the challenges that followed: conflict theory, symbolic interactionism, neo-Marxian critical theory, feminist theory, and finally poststructural and postmodern thought. A useful way to organise the course is to ask of every theory: is it macro or micro, does it stress order or conflict, and does it treat society as an objective structure or as something people construct?",
+ sumZh:"当代理论的来源：早期美国社会学（芝加哥学派）、二十世纪中叶帕森斯结构功能主义在哈佛的主导地位，以及随后的各种挑战——冲突论、符号互动论、新马克思主义批判理论、女性主义理论，最后是后结构与后现代思想。整理这门课的好办法是对每个理论问三个问题：宏观还是微观？强调秩序还是冲突？把社会看成客观结构，还是人们建构出来的东西？",
+ readings:[],
+ concepts:[
+  ["Macro vs. micro","宏观 / 微观","","Macro theories explain large-scale structures (systems, classes, world-economy); micro theories explain face-to-face interaction and the self.","宏观理论解释大尺度结构（系统、阶级、世界经济）；微观理论解释面对面互动与自我。"],
+  ["Chicago School","芝加哥学派","","Early American sociology centred at Chicago; empirical, urban, and the home of symbolic interactionism (Mead, Blumer).","以芝加哥大学为中心的早期美国社会学；重经验、重城市研究，是符号互动论（米德、布鲁默）的发源地。"],
+  ["Grand theory","宏大理论","Mills on Parsons","Mills's critical label for highly abstract system-building (aimed at Parsons) that loses touch with history and real problems.","米尔斯对高度抽象的体系建构（针对帕森斯）的批评性称呼：脱离历史与现实问题。"]
+ ]},
+{id:"func",en:"Structural Functionalism",zh:"结构功能主义",ritzer:"Ritzer & Goodman, Ch. 3 — Structural Functionalism, Neofunctionalism, and Conflict Theory",
+ sumEn:"Society is a system of interrelated parts; each part is explained by what it contributes to the survival and stability of the whole. Order rests on shared values and on institutions that socialise and control individuals. The main criticisms: it is conservative, weak on change and conflict, and tends to explain things by their effects (teleology).",
+ sumZh:"社会是由相互关联的部分组成的系统；每个部分都用它对整体存续与稳定的贡献来解释。秩序建立在共享价值以及负责社会化和社会控制的制度之上。主要批评：保守、难以解释变迁与冲突、倾向用结果来解释原因（目的论）。",
+ readings:[
+  {a:"Talcott Parsons",t:"The Functional Prerequisites of Social Systems",src:"from The Social System (1951)",
+   en:"Any social system must solve certain problems to persist. It has to be compatible with the biological and personality needs of its members and with the cultural system; it must motivate enough people to play their roles, control disruptive behaviour, and keep conflict within limits. Parsons later condensed these needs into the AGIL scheme.",
+   zh:"任何社会系统要持续存在，都必须解决一些问题：它要与成员的生物和人格需要相容，也要与文化系统相容；要让足够多的人有动力扮演角色，控制破坏性行为，并把冲突限制在一定范围内。帕森斯后来把这些需要浓缩为 AGIL 模式。"},
+  {a:"Kingsley Davis & Wilbert Moore",t:"Some Principles of Stratification",src:"American Sociological Review (1945)",
+   en:"Stratification is universal and functionally necessary. Positions differ in functional importance and in the scarcity of talent or training they require, so society attaches unequal rewards (income, prestige, leisure) to motivate qualified people to fill and perform the most important positions.",
+   zh:"分层普遍存在，而且在功能上是必要的。各职位的功能重要性不同、所需才能或训练的稀缺程度也不同，所以社会给它们配上不平等的报酬（收入、声望、闲暇），以激励合格的人去占据并做好最重要的职位。"},
+  {a:"Robert K. Merton",t:"The Unanticipated Consequences of Purposive Social Action",src:"American Sociological Review (1936)",
+   en:"Purposive action regularly produces outcomes nobody intended. Merton lists the sources: ignorance, error, the 'imperious immediacy of interest' (short-term wants crowd out long-term effects), basic values that forbid considering consequences, and predictions that change the situation they predict. This is the root of his later ideas of latent functions and the self-fulfilling prophecy.",
+   zh:"有目的的行动经常产生没人预期的结果。默顿列出来源：无知、错误、“利益的迫切性”（眼前需求压过长远后果）、基本价值使人不去考虑后果，以及预言本身改变了它所预言的情境。这是他后来“潜功能”和“自证预言”思想的源头。"}
+ ],
+ concepts:[
+  ["Functional prerequisites","功能先决条件","Parsons","The problems every social system must solve to survive (motivation, control, compatibility with personality and culture).","每个社会系统为了存续必须解决的问题（动机、控制、与人格和文化系统相容）。"],
+  ["AGIL","AGIL 模式","Parsons","Adaptation (economy), Goal attainment (polity), Integration (societal community / law), Latency or pattern maintenance (family, school, religion).","适应（经济）、目标达成（政治）、整合（社会共同体/法律）、潜在模式维持（家庭、学校、宗教）。"],
+  ["Davis–Moore thesis","戴维斯–摩尔命题","Davis & Moore","Unequal rewards exist because they motivate talented people to train for and fill functionally important positions.","不平等报酬之所以存在，是因为它激励有才能的人去受训并占据功能上重要的职位。"],
+  ["Functional importance & scarcity","功能重要性与人才稀缺","Davis & Moore","The two factors that determine a position's rank: how important it is to society and how scarce the people able to fill it are.","决定职位等级的两个因素：对社会多重要，以及能胜任的人有多稀缺。"],
+  ["Unanticipated consequences","非预期后果","Merton","Results of purposive action that the actor neither intended nor foresaw.","有目的行动产生的、行动者既没打算也没预见到的结果。"],
+  ["Imperious immediacy of interest","利益的迫切性","Merton","Concern with the immediate result is so strong that further consequences of the same act are ignored.","对眼前结果的关注强到让人忽略同一行动的其他后果。"],
+  ["Manifest vs. latent functions","显功能 / 潜功能","Merton","Manifest functions are intended and recognised; latent functions are unintended and unrecognised.","显功能是有意且被认识到的；潜功能是无意且未被认识到的。"],
+  ["Dysfunction","反功能","Merton","A consequence that reduces the adaptation or adjustment of the system; shows that not everything that exists is functional.","降低系统适应或调适的后果；说明并非凡存在的都有正功能。"]
+ ]},
+{id:"conflict",en:"Conflict Theory",zh:"冲突理论",ritzer:"Ritzer & Goodman, Ch. 3 — Structural Functionalism, Neofunctionalism, and Conflict Theory",
+ sumEn:"Conflict theory answers functionalism: order comes from power and coercion as much as from consensus, and conflict over scarce resources and authority is a normal engine of change. The four authors differ: Coser shows conflict can be functional, Mills locates power in an interlocking elite, Dahrendorf roots conflict in authority relations, and Collins builds conflict theory up from everyday interaction.",
+ sumZh:"冲突论是对功能主义的回应：秩序既来自共识，也来自权力和强制；围绕稀缺资源与权威的冲突是变迁的正常动力。四位作者各有侧重：科塞说明冲突可以有正功能，米尔斯把权力定位在相互勾连的精英集团，达伦多夫把冲突的根源放在权威关系上，柯林斯则从日常互动自下而上地建构冲突论。",
+ readings:[
+  {a:"Lewis Coser",t:"The Functions of Social Conflict",src:"(1956), building on Simmel",
+   en:"Conflict is not only destructive. Conflict with out-groups sharpens group boundaries and internal cohesion; conflict inside a group can act as a safety valve and clear the air. Realistic conflict is a means to a specific goal; nonrealistic conflict is tension release that needs only a target. Many cross-cutting conflicts in a flexible society prevent one deep, society-splitting cleavage.",
+   zh:"冲突不只是破坏性的。与外群体的冲突会强化群体边界和内部凝聚力；群体内部的冲突可以充当安全阀、消除积怨。现实性冲突是达成具体目标的手段；非现实性冲突只是释放紧张，只需要一个发泄对象。在灵活的社会里，许多相互交叉的冲突能避免出现一条把社会劈成两半的深层裂痕。"},
+  {a:"C. Wright Mills",t:"The Structure of Power in American Society",src:"British Journal of Sociology (1958)",
+   en:"Power in the United States is concentrated in a power elite at the top of three enlarged, centralised institutional orders: the corporate economy, the political executive, and the military. These leaders share backgrounds and interests and move between the three. The middle level (Congress, interest groups) is a stalemate of balanced forces, and the bottom is becoming a passive mass society rather than a community of publics.",
+   zh:"美国的权力集中在权力精英手中，他们处于三大扩张并集中化的制度秩序顶端：公司经济、政治行政部门和军队。这些领导人背景和利益相近，并在三者之间流动。中层（国会、利益集团）是各方力量相互牵制的僵局，底层则正在变成被动的大众社会，而不是由“公众”组成的共同体。"},
+  {a:"Ralf Dahrendorf",t:"Conflict Groups and Group Conflicts",src:"from Class and Class Conflict in Industrial Society (1959)",
+   en:"Conflict springs from the unequal distribution of authority, not property. In every 'imperatively coordinated association' some positions command and others obey, producing two quasi-groups with opposed latent interests. When conditions of organisation are met, they become interest groups with manifest interests, and their conflict changes the structure.",
+   zh:"冲突源于权威的不平等分配，而不是财产。在每个“强制协作团体”中，有的位置发号施令，有的位置服从，由此产生两个具有相反潜在利益的准群体。当组织条件具备时，它们成为具有显性利益的利益群体，其冲突会改变结构。"},
+  {a:"Randall Collins",t:"The Basics of Conflict Theory",src:"from Conflict Sociology (1975)",
+   en:"Collins grounds stratification in everyday encounters. People pursue their own advantage using the resources they have (material, coercive, cultural), and those with more resources shape others' experience. Occupational position matters most as the experience of giving or taking orders, which shapes outlook and culture. Theory should be explanatory and comparative, not ideological.",
+   zh:"柯林斯把分层建立在日常相遇之上。人们利用手中的资源（物质的、强制的、文化的）追求自身优势，资源多的人塑造他人的经验。职业位置最重要的方面是“发号施令”还是“听命于人”的经验，这塑造了人的观念与文化。理论应当是解释性的、比较性的，而不是意识形态的。"}
+ ],
+ concepts:[
+  ["Safety valve","安全阀","Coser","Institutions or conflicts that release hostility without destroying the relationship.","在不毁掉关系的前提下释放敌意的制度或冲突。"],
+  ["Realistic vs. nonrealistic conflict","现实性 / 非现实性冲突","Coser","Realistic: a means toward a specific result. Nonrealistic: an end in itself, driven by the need to release tension.","现实性：达成具体结果的手段。非现实性：本身即目的，出于释放紧张的需要。"],
+  ["Cross-cutting conflicts","交叉冲突","Coser","Multiple conflicts along different lines that cancel one another and stabilise a loosely structured society.","沿不同界线的多重冲突相互抵消，使结构松散的社会保持稳定。"],
+  ["Power elite","权力精英","Mills","The interlocking leaders of the corporate, political and military orders who make the decisions of national consequence.","公司、政治、军事三大秩序中相互勾连的领导者，做出具有全国性后果的决定。"],
+  ["Mass society","大众社会","Mills","A population that receives opinions from mass media rather than forming them in discussion; politically passive.","从大众传媒接受意见、而非在讨论中形成意见的人群；政治上被动。"],
+  ["Imperatively coordinated association (ICA)","强制协作团体","Dahrendorf","Any organisation structured by authority relations of command and obedience.","任何由命令与服从的权威关系构成的组织。"],
+  ["Authority","权威","Dahrendorf","Legitimate power attached to positions, not persons; it is dichotomous (you have it or you don't) within an association.","附着于位置而非个人的合法权力；在一个团体内是二分的（有或没有）。"],
+  ["Latent vs. manifest interests","潜在利益 / 显性利益","Dahrendorf","Latent interests are role-based and unconscious; they become manifest when people become aware of and organise around them.","潜在利益基于角色且未被意识到；当人们意识到并围绕它组织起来，就成为显性利益。"],
+  ["Quasi-group → interest group","准群体 → 利益群体","Dahrendorf","People sharing a position (quasi-group) become an organised interest group when technical, political and social conditions allow.","处于同一位置的人（准群体）在技术、政治、社会条件允许时成为有组织的利益群体。"],
+  ["Order-givers vs. order-takers","发令者 / 听令者","Collins","The key dimension of occupational class: giving orders builds identification with the organisation, taking orders builds alienation from it.","职业阶级的关键维度：发号施令使人认同组织，听命于人使人疏离组织。"]
+ ]},
+{id:"si",en:"Symbolic Interactionism & Dramaturgy",zh:"符号互动论与拟剧论",ritzer:"Ritzer & Goodman, Ch. 6 — Symbolic Interactionism",
+ sumEn:"The micro tradition: society is made in interaction. People act toward things on the basis of meanings, meanings come from interaction, and they are worked over through interpretation. The self is not given at birth; it arises when we learn to see ourselves from the standpoint of others.",
+ sumZh:"微观传统：社会是在互动中造出来的。人根据事物对自己的意义来行动，意义来自互动，并经由解释不断加工。自我不是生来就有的；当我们学会从他人的立场看自己时，自我才出现。",
+ readings:[
+  {a:"Charles Horton Cooley",t:"The Looking-Glass Self",src:"from Human Nature and the Social Order (1902)",
+   en:"Our sense of self is a reflection. It has three elements: we imagine how we appear to another person, we imagine that person's judgment of the appearance, and we feel something as a result, such as pride or mortification. Self and society are two sides of one thing.",
+   zh:"我们的自我感是一种映照。它有三个要素：想象自己在他人眼中的样子，想象他人对这个样子的评价，并由此产生某种自我感受，如骄傲或羞愧。自我与社会是同一事物的两面。"},
+  {a:"George Herbert Mead",t:"The Self",src:"from Mind, Self and Society (1934)",
+   en:"The self is the ability to be an object to oneself, and it develops socially. In play the child takes the role of particular others one at a time; in the game the child must take the roles of everyone at once and so acquires the generalized other, the attitude of the whole community. The self is a conversation between the 'I' (the spontaneous, unpredictable response) and the 'me' (the organised attitudes of others one has taken on).",
+   zh:"自我是把自己当作对象的能力，它在社会中发展出来。在“玩耍”阶段，儿童一次扮演一个特定他人的角色；在“游戏”阶段，儿童必须同时采取所有参与者的角色，从而获得“概化他人”，即整个共同体的态度。自我是“主我”（自发、不可预测的反应）与“客我”（已内化的他人的有组织态度）之间的对话。"},
+  {a:"Herbert Blumer",t:"Society as Symbolic Interaction",src:"(1962)",
+   en:"Humans do not simply react to each other's actions; they interpret and define them. Because a person has a self, they can make indications to themselves and construct a line of action. Society consists of people fitting their lines of action together (joint action). Blumer attacks sociology that treats behaviour as the product of structural 'forces' or variables and skips the process of interpretation.",
+   zh:"人不是简单地对彼此的行动做出反应，而是解释并定义这些行动。因为人有自我，所以能向自己“指示”事物并建构行动路线。社会由人们把各自的行动路线相互配合起来（联合行动）构成。布鲁默批评那种把行为看成结构“力量”或变量的产物、跳过解释过程的社会学。"},
+  {a:"Erving Goffman",t:"The Presentation of Self in Everyday Life",src:"(1959)",
+   en:"Social life is like theatre. In front of an audience a performer manages impressions using a front (setting, appearance, manner), often idealising the performance. Backstage the performer can drop the front and prepare. Performances are usually staged by teams who cooperate to maintain a definition of the situation. The self is a dramatic effect of a successful performance.",
+   zh:"社会生活像戏剧。在观众面前，表演者用“前台”（布景、外表、举止）管理印象，并常把表演理想化。在后台，表演者可以卸下前台并做准备。表演通常由“剧班”共同完成，成员合作维持某种情境定义。自我是成功表演产生的戏剧效果。"}
+ ],
+ concepts:[
+  ["Looking-glass self","镜中我","Cooley","The self formed by imagining our appearance to others, their judgment of it, and the resulting self-feeling.","通过想象自己在他人眼中的形象、他人的评价以及由此产生的自我感受而形成的自我。"],
+  ["I and me","主我 / 客我","Mead","'I' = the immediate, creative response of the individual; 'me' = the internalised attitudes of others. The self is their ongoing interplay.","“主我”是个体即时的、创造性的反应；“客我”是内化了的他人态度。自我是二者持续的互动。"],
+  ["Play stage vs. game stage","玩耍阶段 / 游戏阶段","Mead","Play: taking the role of one specific other at a time. Game: taking the roles of all participants simultaneously according to rules.","玩耍：一次扮演一个特定他人。游戏：按规则同时采取所有参与者的角色。"],
+  ["Generalized other","概化他人","Mead","The organised attitude of the whole community, which gives the individual a unified self.","整个共同体的有组织态度，使个体获得统一的自我。"],
+  ["Taking the role of the other","角色采择","Mead","Imaginatively placing oneself in another's position to anticipate their response.","在想象中把自己放到他人的位置上，以预期对方的反应。"],
+  ["Interpretation / self-indication","解释 / 自我指示","Blumer","The process by which a person points things out to themselves, gives them meaning, and builds action on that meaning.","人向自己指出事物、赋予其意义并据此建构行动的过程。"],
+  ["Joint action","联合行动","Blumer","The fitting together of individual lines of action; what 'society' and 'institutions' actually consist of.","个体行动路线的相互配合；“社会”与“制度”实际上就是由它构成的。"],
+  ["Impression management","印象管理","Goffman","Techniques performers use to control the impression an audience forms of them.","表演者用来控制观众对自己所形成印象的技巧。"],
+  ["Front stage / backstage","前台 / 后台","Goffman","Front: where the performance is given. Back: where the performer relaxes, rehearses, and contradicts the front.","前台：进行表演的地方。后台：表演者放松、排练、可与前台表现相矛盾的地方。"],
+  ["Front (setting, appearance, manner)","前台装置（布景、外表、举止）","Goffman","The expressive equipment used to define the situation for observers.","用来为观察者定义情境的表达性装备。"],
+  ["Team","剧班","Goffman","A set of individuals who cooperate in staging a single routine.","合作上演同一套常规表演的一组人。"]
+ ]},
+{id:"marx",en:"Neo-Marxian & Critical Theory",zh:"新马克思主义与批判理论",ritzer:"Ritzer & Goodman, Ch. 4 — Varieties of Neo-Marxian Theory",
+ sumEn:"Twentieth-century Marxists asked why revolution did not come to advanced capitalism. Their answers shift attention from the economy alone to culture, ideology, technology, the world-system, and communication. Domination works through consent and through forms of rationality, not only through force.",
+ sumZh:"二十世纪的马克思主义者追问：为什么发达资本主义国家没有发生革命？他们的回答把注意力从单纯的经济转向文化、意识形态、技术、世界体系和沟通。统治不仅靠强力，也靠同意和特定形式的理性来运作。",
+ readings:[
+  {a:"Antonio Gramsci",t:"Intellectuals and Hegemony",src:"from the Prison Notebooks (1929–35)",
+   en:"A ruling class rules mainly by hegemony: moral and intellectual leadership that wins the 'spontaneous' consent of the masses in civil society, backed by the coercion of the state when consent fails. Every class produces its own organic intellectuals who organise its worldview; traditional intellectuals (clergy, professors) see themselves as independent but are tied to older class formations. A rising class must build its own intellectuals and its own hegemony.",
+   zh:"统治阶级主要靠霸权来统治：在市民社会中以道德和智识上的领导赢得大众“自发的”同意，同意失效时再由国家的强制作后盾。每个阶级都产生自己的有机知识分子来组织其世界观；传统知识分子（教士、教授）自认为独立，实际上与旧的阶级构成相连。新兴阶级必须培养自己的知识分子，建立自己的霸权。"},
+  {a:"Herbert Marcuse",t:"Some Social Implications of Modern Technology",src:"(1941)",
+   en:"Technology is a social process, not just machines. The individualistic rationality of early liberalism (autonomous, critical judgment) has been replaced by technological rationality, in which reason means adjusting efficiently to the apparatus. People comply because compliance is 'reasonable' and delivers goods, so domination appears as rationality itself and critical thought withers.",
+   zh:"技术是一个社会过程，不只是机器。早期自由主义的个人主义理性（自主的、批判的判断）被技术理性取代，在后者中，理性意味着高效地适应“装置”。人们服从，是因为服从“合理”且能带来好处，于是统治以理性本身的面目出现，批判性思维萎缩。"},
+  {a:"Immanuel Wallerstein",t:"Dependence in an Interdependent World",src:"African Studies Review (1974)",
+   en:"The unit of analysis is the capitalist world-economy, a single division of labour with core, semiperiphery and periphery. States do not develop separately along the same path; positions are relational, and one country's rise implies another's decline. Semiperipheral states can move up in periods of world contraction through strategies such as seizing the chance, promotion by invitation, or self-reliance, but the system as a whole stays unequal.",
+   zh:"分析单位是资本主义世界经济，它是由核心、半边缘、边缘组成的单一劳动分工。各国并不是沿着同一条路各自发展；位置是关系性的，一国上升意味着另一国下降。半边缘国家可以在世界经济收缩期通过“抓住机会”“受邀发展”“自力更生”等策略上升，但整个体系依然不平等。"},
+  {a:"Jürgen Habermas",t:"The Theory of Communicative Action",src:"(1981)",
+   en:"Alongside instrumental action aimed at success there is communicative action aimed at mutual understanding, in which speakers raise validity claims that can be criticised and defended. Society is both lifeworld (shared meanings reproduced through communication) and system (economy and state, steered by money and power). Modern pathology arises when system imperatives colonise the lifeworld.",
+   zh:"除了以成功为目标的工具性行动之外，还有以相互理解为目标的沟通行动，其中说话者提出可被批评和辩护的有效性要求。社会既是生活世界（通过沟通再生产的共享意义），又是系统（由货币和权力调控的经济与国家）。当系统的要求殖民化生活世界时，现代社会的病态就出现了。"}
+ ],
+ concepts:[
+  ["Hegemony","霸权（文化领导权）","Gramsci","Rule through the consent of the governed, won by moral and intellectual leadership rather than force.","通过被统治者的同意进行统治，这种同意靠道德与智识上的领导而非强力赢得。"],
+  ["Organic vs. traditional intellectuals","有机知识分子 / 传统知识分子","Gramsci","Organic: arise with a class and articulate its interests. Traditional: inherited strata that appear autonomous.","有机：随某个阶级产生并表达其利益。传统：承袭下来、看似独立的阶层。"],
+  ["Civil society vs. political society","市民社会 / 政治社会","Gramsci","Civil society (schools, churches, media) produces consent; political society (the state) exercises coercion.","市民社会（学校、教会、媒体）生产同意；政治社会（国家）行使强制。"],
+  ["Technological rationality","技术理性","Marcuse","A mode of thought in which efficiency and adjustment to the apparatus define what is rational.","一种以效率和适应“装置”来界定何为理性的思维方式。"],
+  ["Individualistic (critical) rationality","个人主义（批判）理性","Marcuse","The earlier ideal of the autonomous individual judging society by their own reason.","较早的理想：自主的个人用自己的理性评判社会。"],
+  ["World-system / world-economy","世界体系 / 世界经济","Wallerstein","A single capitalist division of labour spanning many states; the proper unit of analysis.","跨越多个国家的单一资本主义劳动分工；正确的分析单位。"],
+  ["Core, semiperiphery, periphery","核心 / 半边缘 / 边缘","Wallerstein","Core: high-wage, capital-intensive production. Periphery: low-wage raw materials. Semiperiphery: in between, both exploiter and exploited, stabilises the system.","核心：高工资、资本密集型生产。边缘：低工资原材料。半边缘：居中，既剥削又被剥削，稳定体系。"],
+  ["Communicative action","沟通行动","Habermas","Action oriented to reaching understanding through reasons, not to strategic success.","以通过理由达成理解为取向、而非以策略性成功为取向的行动。"],
+  ["Lifeworld and system","生活世界 / 系统","Habermas","Lifeworld: the shared background of meaning. System: economy and administration coordinated by money and power.","生活世界：共享的意义背景。系统：由货币和权力协调的经济与行政。"],
+  ["Colonization of the lifeworld","生活世界的殖民化","Habermas","Money and bureaucratic power invade areas (family, education, public sphere) that depend on communication.","货币与科层权力侵入依赖沟通的领域（家庭、教育、公共领域）。"]
+ ]},
+{id:"pomo",en:"Poststructuralism & Postmodern Theory",zh:"后结构主义与后现代理论",ritzer:"Ritzer & Goodman, Ch. 13 — Structuralism, Poststructuralism, and the Emergence of Postmodern Social Theory",
+ sumEn:"These thinkers doubt the modern promises of progress, universal reason and a single truth. Power is dispersed and productive, knowledge is tied to power, and in a media-saturated consumer society signs can replace the reality they once pointed to.",
+ sumZh:"这些思想家怀疑现代性关于进步、普遍理性和唯一真理的承诺。权力是分散的、生产性的，知识与权力相连；在媒体饱和的消费社会里，符号可以取代它们原本指向的现实。",
+ readings:[
+  {a:"Michel Foucault",t:"Panopticism",src:"from Discipline and Punish (1975)",
+   en:"Bentham's Panopticon, a ring of cells around a central tower, is the diagram of modern power. Inmates can always be seen but cannot see the watcher, so they come to watch themselves. Discipline spreads from the prison to schools, factories, hospitals and barracks, producing useful, docile bodies through surveillance, normalising judgment and the examination. Power here produces knowledge and individuals rather than merely repressing.",
+   zh:"边沁的全景敞视监狱——环绕中央瞭望塔的一圈囚室——是现代权力的图式。囚犯随时可能被看到，却看不到监视者，于是开始自我监视。规训从监狱扩散到学校、工厂、医院和军营，通过监视、规范化裁决和检查，生产出有用而驯顺的身体。这里的权力不只是压制，它生产知识，也生产个体。"},
+  {a:"Jean Baudrillard",t:"Simulacra and Simulations",src:"(1981)",
+   en:"The image passes through phases: it reflects a basic reality, then masks it, then masks the absence of reality, and finally bears no relation to any reality and becomes pure simulacrum. We now live in hyperreality, where models and codes generate a 'real' without origin. Disneyland is presented as imaginary to make us believe that the rest of America is real.",
+   zh:"影像经历几个阶段：反映基本现实，然后遮蔽现实，再遮蔽现实的缺席，最后与任何现实都无关，成为纯粹的拟像。我们如今生活在超真实中，模型和符码生成一种没有本源的“真实”。迪士尼乐园被呈现为想象的世界，是为了让我们相信其余的美国是真实的。"},
+  {a:"Zygmunt Bauman",t:"A Sociological Theory of Postmodernity",src:"(1991)",
+   en:"Postmodernity is a social condition in its own right, not a faulty version of modernity, and it needs its own concepts: sociality, habitat and self-constitution in place of society, system and socialisation. Bauman wants a sociology of postmodernity, which studies this condition rationally, not a postmodern sociology that gives up on explanation. Integration now runs largely through consumer choice and seduction, with repression reserved for those who cannot consume.",
+   zh:"后现代性本身就是一种社会状况，而不是现代性的残次版本，它需要自己的概念：用“社会性”“栖居地”“自我构成”取代“社会”“系统”“社会化”。鲍曼主张建立一门“后现代性的社会学”，即理性地研究这种状况，而不是放弃解释的“后现代社会学”。如今的整合主要通过消费选择和“诱惑”实现，“压制”则留给无力消费的人。"}
+ ],
+ concepts:[
+  ["Panopticon / panopticism","全景敞视监狱 / 全景敞视主义","Foucault","An arrangement of permanent visibility that makes people discipline themselves; the model of modern power.","一种使人处于持续可见状态、从而自我规训的安排；现代权力的模型。"],
+  ["Disciplinary power","规训权力","Foucault","Power that trains bodies through hierarchical observation, normalising judgment and examination.","通过层级监视、规范化裁决和检查来训练身体的权力。"],
+  ["Docile bodies","驯顺的身体","Foucault","Bodies made both more useful and more obedient by discipline.","被规训变得既更有用又更服从的身体。"],
+  ["Power/knowledge","权力 / 知识","Foucault","Power and knowledge imply each other: observing people produces knowledge, and knowledge enables control.","权力与知识相互蕴含：观察人产生知识，知识使控制成为可能。"],
+  ["Normalization","规范化","Foucault","Measuring individuals against a norm and correcting deviations.","以某个规范衡量个体并矫正偏差。"],
+  ["Simulacrum","拟像","Baudrillard","A copy without an original; a sign that no longer refers to any reality.","没有原本的摹本；不再指涉任何现实的符号。"],
+  ["Hyperreality","超真实","Baudrillard","A condition in which simulations are experienced as more real than the real.","一种把模拟物体验得比真实更真实的状况。"],
+  ["Sociology of postmodernity","后现代性的社会学","Bauman","Systematic, rational study of postmodern society, as opposed to a 'postmodern sociology' that mimics its object.","对后现代社会进行系统、理性的研究，区别于模仿其研究对象的“后现代社会学”。"],
+  ["Seduction vs. repression","诱惑 / 压制","Bauman","Consumers are integrated by market seduction; the poor ('flawed consumers') are controlled by repression.","消费者被市场的诱惑整合；穷人（“有缺陷的消费者”）则受压制管控。"]
+ ]},
+{id:"fem",en:"Feminist Theory",zh:"女性主义理论",ritzer:"Ritzer & Goodman, Ch. 8 — Contemporary Feminist Theory (Lengermann & Niebrugge)",
+ sumEn:"Feminist theory starts from women's situations and asks: what about the women, why is it this way, and how can it be changed? Ritzer's chapter sorts answers into theories of gender difference, gender inequality, gender oppression and structural oppression. The two primary readings show a psychoanalytic account of difference and an intersectional account of oppression.",
+ sumZh:"女性主义理论从女性的处境出发，追问：女性在哪里？为什么是这样？如何改变？Ritzer 这一章把回答分为性别差异论、性别不平等论、性别压迫论和结构性压迫论。两篇原著分别代表对差异的精神分析解释，以及对压迫的交叉性解释。",
+ readings:[
+  {a:"Nancy Chodorow",t:"Gender Personality and the Reproduction of Mothering",src:"from The Reproduction of Mothering (1978)",
+   en:"Because women do the early caregiving, girls and boys form their identities differently. Girls stay longer in a close pre-oedipal bond with a same-sex parent and develop a self defined in relation to others, with capacities for empathy and nurturing. Boys must separate from the mother to be masculine and develop firmer ego boundaries and a denial of connection. These personalities fit women for mothering and men for the impersonal world of work, so the gender division of labour reproduces itself.",
+   zh:"因为早期照料由女性承担，女孩和男孩形成认同的方式不同。女孩与同性别的母亲保持更久的前俄狄浦斯期亲密联结，发展出在关系中界定的自我，具备共情和养育的能力。男孩为了成为“男性”必须与母亲分离，形成更牢固的自我边界并否认联结。这样的人格使女性适合做母亲、男性适合非人格化的工作世界，于是性别分工自我再生产。"},
+  {a:"Patricia Hill Collins",t:"Black Feminist Thought",src:"(1990)",
+   en:"Black women's knowledge comes from a distinct standpoint shaped by living at the intersection of race, class and gender. These are not separate, additive systems but one matrix of domination, in which a person can be oppressed along one axis and privileged along another. Controlling images (mammy, matriarch, welfare mother) justify oppression, and self-definition resists it. Collins proposes an epistemology that values lived experience, dialogue, an ethic of caring and personal accountability.",
+   zh:"黑人女性的知识来自一种独特的立场，这种立场由生活在种族、阶级、性别的交叉点上所塑造。这些不是各自独立、可以简单相加的体系，而是同一个支配矩阵，一个人可能在某个轴上受压迫、在另一个轴上享有特权。控制性形象（保姆、女家长、福利母亲）为压迫辩护，而自我定义是对它的抵抗。柯林斯提出一种认识论，重视亲身经验、对话、关怀伦理和个人责任。"}
+ ],
+ concepts:[
+  ["Reproduction of mothering","母职的再生产","Chodorow","Women's mothering creates daughters with the capacity and desire to mother, and sons without it, generation after generation.","女性承担母职，使女儿具有做母亲的能力和愿望、儿子则没有，如此代代相传。"],
+  ["Relational self vs. separate self","关系性自我 / 分离性自我","Chodorow","Feminine personality defines itself through connection; masculine personality through separation and firm ego boundaries.","女性人格通过联结界定自身；男性人格通过分离和牢固的自我边界界定自身。"],
+  ["Pre-oedipal attachment","前俄狄浦斯期依恋","Chodorow","The early mother–child bond, which lasts longer and stays more important for girls.","早期的母婴联结，对女孩来说持续更久、也更重要。"],
+  ["Matrix of domination","支配矩阵","P. H. Collins","The overall organisation of power in which race, class and gender oppressions interlock.","种族、阶级、性别压迫相互连锁的总体权力组织。"],
+  ["Intersectionality","交叉性","P. H. Collins","Systems of oppression operate together and cannot be understood one at a time.","各压迫体系共同运作，无法逐一孤立地理解。"],
+  ["Standpoint","立场","P. H. Collins","Knowledge is situated; a group's social location gives it a distinctive angle of vision.","知识是有位置的；一个群体的社会位置给予它独特的视角。"],
+  ["Controlling images","控制性形象","P. H. Collins","Stereotypes that make racism, sexism and poverty appear natural and deserved.","使种族主义、性别歧视和贫困显得自然且应得的刻板形象。"],
+  ["Outsider within","内部的局外人","P. H. Collins","The position of Black women who are inside dominant institutions yet marginal to them, which yields critical insight.","黑人女性身处主流机构内部却处于边缘的位置，这带来批判性的洞见。"],
+  ["Four varieties of feminist theory","女性主义理论的四种类型","Ritzer Ch. 8","Gender difference, gender inequality (liberal), gender oppression (radical, psychoanalytic), structural oppression (socialist, intersectional).","性别差异、性别不平等（自由主义）、性别压迫（激进、精神分析）、结构性压迫（社会主义、交叉性）。"]
+ ]}
+];
+
+// q, [correct, wrong, wrong, wrong], unit, zh explanation
+const QUIZ=[
+["According to Davis and Moore, the rank of a position is determined mainly by","its functional importance and the scarcity of qualified personnel|the property owned by its occupant|the authority it holds over other positions|how the occupant performs in everyday encounters","func","戴维斯–摩尔：职位等级取决于功能重要性和合格人才的稀缺程度。"],
+["Merton's 'imperious immediacy of interest' refers to","concern with immediate results that blocks consideration of further consequences|the ruling class's direct control of the state|the need of every system to adapt to its environment|a prediction that makes itself come true","func","对眼前结果的关注强到使人忽略其他后果，是非预期后果的来源之一。"],
+["In Parsons's AGIL scheme, the function of motivating actors and transmitting values (family, school) is","latency (pattern maintenance)|adaptation|goal attainment|integration","func","L = 潜在模式维持：提供并维持动机与文化模式。"],
+["For Parsons, a social system's functional prerequisites include","compatibility with members' personality needs and with the cultural system|abolition of all role differentiation|a core–periphery division of labour|permanent visibility of members","func","系统必须与人格系统和文化系统相容，并保证足够的动机与控制。"],
+["A common criticism of the Davis–Moore thesis is that it","ignores how power and inheritance, not just merit, shape who gets rewards|overstates the role of conflict in society|denies that stratification is universal|treats the self as a dramatic effect","func","批评：它忽视权力、继承和机会不平等，像是在为现有不平等辩护。"],
+["Coser's 'safety valve' idea means that","some conflicts release hostility and thereby preserve the relationship|elites allow limited mobility to prevent revolution|the semiperiphery stabilises the world-system|backstage regions let performers relax","conflict","安全阀：释放敌意而不破坏关系，从而维持群体。"],
+["For Coser, a conflict pursued as a means to a specific goal is","realistic conflict|nonrealistic conflict|latent conflict|a quasi-group","conflict","现实性冲突是手段；非现实性冲突是为了释放紧张。"],
+["Mills's power elite is drawn from the top of which three orders?","corporate, political, and military|economic, religious, and educational|core, semiperiphery, and periphery|family, school, and media","conflict","公司经济、政治行政、军事三大制度秩序。"],
+["In Mills's picture, the middle level of American power is best described as","a stalemate of balanced, drifting forces|the real seat of national decisions|a unified working-class movement|an organic intellectual stratum","conflict","中层（国会、利益集团）是相互牵制的僵局，无法做出重大决定。"],
+["Dahrendorf locates the structural source of group conflict in","the unequal distribution of authority in associations|private ownership of the means of production|differences in functional importance|the looking-glass self","conflict","达伦多夫：冲突源于权威而非财产。"],
+["For Dahrendorf, a quasi-group becomes an interest group when","latent interests become manifest and conditions of organisation are met|its members acquire property|the generalized other is internalised|the lifeworld is colonised","conflict","潜在利益被意识到并且具备组织条件时，准群体成为利益群体。"],
+["Collins's conflict theory is distinctive because it","grounds stratification in resources used in everyday interaction|treats society as a system seeking equilibrium|rejects any attempt at explanation|focuses on the mother–child bond","conflict","柯林斯从微观互动与资源出发解释分层。"],
+["For Collins, the most important aspect of occupational class is","whether one gives or takes orders|the income attached to the position|the functional importance of the position|its place in the world-economy","conflict","发号施令与听命于人的经验塑造阶级文化。"],
+["Cooley's looking-glass self does NOT include which element?","the actual opinion others hold of us|imagining how we appear to others|imagining their judgment of that appearance|a self-feeling such as pride or shame","si","镜中我涉及的是“想象中的”评价，而不是他人实际的看法。"],
+["In Mead, the organised attitude of the whole community is called","the generalized other|the me|the front|the lifeworld","si","概化他人：共同体整体的态度。"],
+["Mead's game stage differs from the play stage because the child","must take the roles of all participants at once|imitates without understanding|takes one specific role at a time|no longer needs significant symbols","si","游戏阶段要同时采取所有人的角色，由此形成概化他人。"],
+["Mead's 'I' is","the spontaneous, unpredictable response of the individual|the internalised attitudes of others|the impression given to an audience|the unconscious pre-oedipal bond","si","主我是自发的、创造性的一面；客我是内化的他人态度。"],
+["Blumer criticises conventional sociology mainly for","treating action as the product of structural forces and ignoring interpretation|paying too much attention to meaning|denying that society exists|being too critical of capitalism","si","布鲁默反对把行为看作变量或结构力量的结果而忽略解释过程。"],
+["In Goffman's dramaturgy, the backstage is where","the performer can drop the front and prepare the performance|the audience evaluates the performance|teams compete for authority|simulations replace reality","si","后台：卸下前台、准备和放松之处。"],
+["Goffman's 'front' consists of","setting, appearance, and manner|I, me, and generalized other|core, semiperiphery, periphery|ignorance, error, and interest","si","前台由布景、外表、举止构成。"],
+["Gramsci's concept of hegemony stresses that ruling classes rule primarily through","consent won by moral and intellectual leadership|direct military force|ownership of technology|panoptic surveillance","marx","霸权 = 通过领导权赢得同意，强制只是后盾。"],
+["An organic intellectual, for Gramsci, is one who","emerges with a class and organises its worldview|belongs to the traditional clergy|stays neutral between classes|works only in universities","marx","有机知识分子与某个阶级一同产生并为其组织意识。"],
+["Marcuse argues that under technological rationality, being 'rational' comes to mean","efficient adjustment to the demands of the apparatus|critical judgment by the autonomous individual|reaching mutual understanding|resisting controlling images","marx","技术理性把理性等同于对装置的高效适应。"],
+["Wallerstein's unit of analysis is","the capitalist world-economy|the nation-state|the imperatively coordinated association|the face-to-face encounter","marx","世界体系分析以世界经济而非单个国家为单位。"],
+["In world-systems analysis the semiperiphery","is both exploiter and exploited and helps stabilise the system|consists of the poorest raw-material producers|is outside the world-economy|is where the power elite lives","marx","半边缘居中，既剥削边缘又被核心剥削，缓冲两极对立。"],
+["Habermas's 'colonization of the lifeworld' describes","money and administrative power invading communicatively organised spheres|core states exploiting the periphery|discipline spreading from prisons to schools|signs replacing reality","marx","系统的媒介（货币、权力）侵入依赖沟通的生活世界领域。"],
+["Communicative action is oriented toward","reaching understanding|strategic success|efficient adjustment|impression management","marx","沟通行动以达成理解为取向。"],
+["The key effect of the Panopticon is that inmates","internalise surveillance and discipline themselves|are punished in public spectacles|form interest groups against the guards|lose all individuality in a mass","pomo","看不见监视者却随时可能被看见，因而自我监视。"],
+["For Foucault, disciplinary power is best described as","productive: it produces knowledge and docile, useful bodies|purely repressive|held by a single power elite|based on consent in civil society","pomo","规训权力是生产性的，而不只是压制。"],
+["Baudrillard's final phase of the image is one in which it","bears no relation to any reality whatsoever|reflects a basic reality|masks and perverts a basic reality|masks the absence of a basic reality","pomo","最后阶段：纯粹的拟像，与现实无关。"],
+["Baudrillard says Disneyland exists to","conceal that the 'real' America outside is itself hyperreal|teach children the generalized other|provide a safety valve for class conflict|train docile bodies","pomo","迪士尼被呈现为想象的，以使人相信其外部是真实的。"],
+["Bauman argues for","a sociology of postmodernity rather than a postmodern sociology|abandoning sociology altogether|a return to Parsons's system theory|treating postmodernity as modernity gone wrong","pomo","要理性地研究后现代状况，而不是让社会学本身变成后现代的。"],
+["In Bauman's account, most people in postmodern society are integrated through","seduction by the consumer market|repression by the state|the functional division of labour|panoptic surveillance alone","pomo","消费者靠诱惑整合；压制针对“有缺陷的消费者”。"],
+["Chodorow explains gender personality differences by","the fact that women mother, so girls and boys relate differently to the first caregiver|biological instinct|the Davis–Moore reward system|controlling images in the media","fem","因为由女性承担母职，男孩女孩与最初照料者的关系不同。"],
+["According to Chodorow, masculine identity is formed largely through","separation from the mother and denial of connection|prolonged identification with the mother|taking the role of the generalized other|economic exploitation","fem","男孩通过与母亲分离并否认联结来确立男性认同。"],
+["Patricia Hill Collins's 'matrix of domination' means that","race, class and gender are interlocking systems, not separate additive ones|gender is the fundamental oppression|class explains race and gender|oppression is located in the unconscious","fem","各压迫体系相互连锁，不能简单相加。"],
+["'Controlling images' in Collins's work function to","make oppression appear natural and justified|give Black women a positive self-definition|release hostility safely|measure functional importance","fem","控制性形象为压迫提供正当化。"],
+["Which pairing of theorist and concept is correct?","Dahrendorf — imperatively coordinated associations|Coser — power elite|Blumer — hegemony|Marcuse — simulacra","intro","达伦多夫—强制协作团体；其余均为错配。"],
+["Which theory is the clearest example of a micro-level approach?","symbolic interactionism|world-systems analysis|structural functionalism|Dahrendorf's conflict theory","intro","符号互动论关注面对面互动与自我。"],
+["Both Gramsci and Marcuse try to explain","why domination in advanced capitalism is accepted rather than resisted|why stratification is functionally necessary|how the self emerges in childhood|how core states exploit the periphery","marx","二者都解释发达资本主义中人们为何接受统治（同意／技术理性）。"]
+];
+
+/* ---------- APP ---------- */
+const $=s=>document.querySelector(s), main=$("#main");
+const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem("soc102_"+k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem("soc102_"+k,JSON.stringify(v))}catch(e){}}};
+let known=store.get("known",{}), read=store.get("read",{});
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const bi=(en,zh)=>`<span class="en">${esc(en)}</span> <span class="zh">${esc(zh)}</span>`;
+const biP=(en,zh)=>`<p class="en">${esc(en)}</p><p class="zh">${esc(zh)}</p>`;
+const CARDS=UNITS.flatMap(u=>u.concepts.map(c=>({u:u.id,t:c[0],zt:c[1],who:c[2],en:c[3],zh:c[4]})));
+const unit=id=>UNITS.find(u=>u.id===id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const TABS=[["home","首页 Home"],["units","单元 Units"],["cards","闪卡 Flashcards"],["quiz","自测 Quiz"],["list","阅读清单 Readings"]];
+let tab="home", cur=null;
+
+function go(t,arg){tab=t;cur=arg||null;render();window.scrollTo(0,0)}
+function render(){
+  $("#nav").innerHTML=TABS.map(([k,l])=>`<button class="${k===tab?"on":""}" data-t="${k}">${l}</button>`).join("");
+  ({home,units,cards,quiz,list})[tab]();
+}
+$("#nav").onclick=e=>{if(e.target.dataset.t)go(e.target.dataset.t)};
+function setLang(l){document.body.className=l;store.set("lang",l);[...$("#lang").children].forEach(b=>b.classList.toggle("on",b.dataset.l===l))}
+$("#lang").onclick=e=>{if(e.target.dataset.l!==undefined)setLang(e.target.dataset.l)};
+
+function pct(u){const cs=CARDS.filter(c=>c.u===u.id);const rs=u.readings;const tot=cs.length+rs.length;
+  const done=cs.filter(c=>known[c.t]).length+rs.filter(r=>read[r.t]).length;return tot?Math.round(done/tot*100):0}
+
+function home(){
+  main.innerHTML=`<div class="card"><h2>${bi("Contemporary Sociological Theory","当代社会学理论")}</h2>
+  <p class="mute">27W-SOCIOL-102-LEC-1 · Instructor: Mark Jepson · 教材节选：Ritzer &amp; Goodman, <i>Modern Sociological Theory</i> (2004)</p>
+  <div class="note">课程大纲（Syllabus）尚未发布，所以这里没有周次和考试日期。内容按 Bruin Learn 上 eReserve 的 20 篇原著 + 6 章 Ritzer 的顺序分成 7 个单元；大纲出来后再对应到每一周。</div>
+  <p>${CARDS.length} 个概念闪卡 · ${QUIZ.length} 道自测题 · ${UNITS.reduce((n,u)=>n+u.readings.length,0)} 篇原著摘要</p></div>
+  <div class="grid">${UNITS.map((u,i)=>`<div class="card ucard" data-u="${u.id}"><span class="tag">Unit ${i+1}</span><b>${esc(u.en)}</b><span class="mute">${esc(u.zh)}</span><div class="bar"><i style="width:${pct(u)}%"></i></div><span class="mute">${pct(u)}% 已掌握</span></div>`).join("")}</div>`;
+  main.querySelectorAll(".ucard").forEach(c=>c.onclick=()=>go("units",c.dataset.u));
+}
+
+function units(){
+  const u=unit(cur)||UNITS[0], i=UNITS.indexOf(u);
+  main.innerHTML=`<div class="row"><select id="usel">${UNITS.map((x,k)=>`<option value="${x.id}" ${x===u?"selected":""}>Unit ${k+1} · ${esc(x.en)} ${esc(x.zh)}</option>`).join("")}</select></div>
+  <div class="card"><span class="tag">Unit ${i+1}</span><h2>${bi(u.en,u.zh)}</h2><p class="mute">📖 ${esc(u.ritzer)}</p>${biP(u.sumEn,u.sumZh)}</div>
+  ${u.readings.length?`<div class="card"><h3 style="margin-top:0">阅读摘要 Readings</h3>${u.readings.map(r=>`<details><summary>${esc(r.a)} — ${esc(r.t)} <span>${esc(r.src)}</span></summary>${biP(r.en,r.zh)}<label class="mute"><input type="checkbox" data-r="${esc(r.t)}" ${read[r.t]?"checked":""}> 我已读完原文</label></details>`).join("")}</div>`:""}
+  <div class="card"><h3 style="margin-top:0">核心概念 Key Concepts</h3><dl>${u.concepts.map(c=>`<dt>${esc(c[0])} <span class="zh">${esc(c[1])}</span> ${c[2]?`<span class="tag">${esc(c[2])}</span>`:""}</dt><dd>${bi(c[3],c[4])}</dd>`).join("")}</dl></div>
+  <div class="row"><button class="btn pri" id="toCards">练这个单元的闪卡</button><button class="btn" id="toQuiz">做这个单元的题</button>
+  ${i<UNITS.length-1?`<button class="btn" id="next">下一单元 →</button>`:""}</div>`;
+  $("#usel").onchange=e=>go("units",e.target.value);
+  $("#toCards").onclick=()=>go("cards",u.id); $("#toQuiz").onclick=()=>go("quiz",u.id);
+  if($("#next"))$("#next").onclick=()=>go("units",UNITS[i+1].id);
+  main.querySelectorAll("[data-r]").forEach(b=>b.onchange=()=>{read[b.dataset.r]=b.checked;store.set("read",read)});
+}
+
+const unitSel=(sel,all)=>`<select id="fsel"><option value="">${all}</option>${UNITS.map((x,k)=>`<option value="${x.id}" ${x.id===sel?"selected":""}>Unit ${k+1} · ${esc(x.zh)}</option>`).join("")}</select>`;
+
+let deck=[],di=0,flip=false,deckKey=null,onlyNew=false;
+function cards(){
+  const key=(cur||"")+"|"+onlyNew;
+  if(deckKey!==key){deck=shuffle(CARDS.filter(c=>(!cur||c.u===cur)&&(!onlyNew||!known[c.t])));di=0;flip=false;deckKey=key}
+  const c=deck[di], pool=CARDS.filter(c=>!cur||c.u===cur), k=pool.filter(c=>known[c.t]).length;
+  main.innerHTML=`<div class="row">${unitSel(cur,"全部单元 All units")}<label class="mute"><input type="checkbox" id="onlyNew" ${onlyNew?"checked":""}> 只看未掌握</label></div>
+  <p class="mute">已掌握 ${k} / ${pool.length}${deck.length?` · 第 ${di+1} / ${deck.length} 张`:""}</p>
+  ${c?`<div class="card flash" id="fc">${flip?`<div class="who">${esc(c.t)} · ${esc(c.zt)}</div><p class="en">${esc(c.en)}</p><p class="zh">${esc(c.zh)}</p>`
+    :`<div class="who">${esc(c.who||unit(c.u).en)}</div><div class="t">${esc(c.t)}</div><div class="mute zh">${esc(c.zt)}</div><p class="mute">点击翻面 · tap to flip</p>`}</div>
+  <div class="row"><button class="btn" id="prev" ${di?"":"disabled"}>←</button><button class="btn" id="again">还不熟</button><button class="btn pri" id="got">掌握了 ✓</button><button class="btn" id="nx" ${di<deck.length-1?"":"disabled"}>→</button></div>`
+  :`<div class="card flash"><div class="t">🎉</div><p>这一组都掌握了。</p></div>`}`;
+  $("#fsel").onchange=e=>go("cards",e.target.value);
+  $("#onlyNew").onchange=e=>{onlyNew=e.target.checked;cards()};
+  if(!c)return;
+  const step=d=>{di=Math.min(deck.length-1,Math.max(0,di+d));flip=false;cards()};
+  const mark=v=>{known[c.t]=v;store.set("known",known);if(di<deck.length-1)step(1);else{deckKey=null;cards()}};
+  $("#fc").onclick=()=>{flip=!flip;cards()};
+  $("#prev").onclick=()=>step(-1);$("#nx").onclick=()=>step(1);
+  $("#got").onclick=()=>mark(true);$("#again").onclick=()=>mark(false);
+}
+
+let qs=[],qi=0,score=0,answered=null,qKey=undefined;
+function quiz(){
+  if(qKey!==cur){qs=shuffle(QUIZ.filter(q=>!cur||q[2]===cur)).map(q=>{const o=q[1].split("|");return{q:q[0],right:o[0],opts:shuffle(o),u:q[2],ex:q[3]}});qi=0;score=0;answered=null;qKey=cur}
+  const head=`<div class="row">${unitSel(cur,"全部单元 All units")}</div>`;
+  if(qi>=qs.length){
+    main.innerHTML=head+`<div class="card flash"><div class="t">${score} / ${qs.length}</div><p class="mute">${qs.length?Math.round(score/qs.length*100)+"% 正确":"这个单元暂时没有题目"}</p><button class="btn pri" id="re">再来一轮</button></div>`;
+    $("#re").onclick=()=>{qKey=undefined;quiz()};
+  }else{
+    const q=qs[qi];
+    main.innerHTML=head+`<p class="mute">第 ${qi+1} / ${qs.length} 题 · 得分 ${score} · <span class="tag">${esc(unit(q.u).zh)}</span></p>
+    <div class="card"><h3 style="margin-top:0">${esc(q.q)}</h3>${q.opts.map((o,k)=>`<button class="opt ${answered!==null?(o===q.right?"right":k===answered?"wrong":""):""}" data-k="${k}" ${answered!==null?"disabled":""}>${esc(o)}</button>`).join("")}
+    ${answered!==null?`<div class="note">${q.opts[answered]===q.right?"✓ 正确。":"✗ 正确答案："+esc(q.right)+"。"} ${esc(q.ex)}</div><button class="btn pri" id="nq">${qi<qs.length-1?"下一题 →":"看结果"}</button>`:""}</div>`;
+    main.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{answered=+b.dataset.k;if(q.opts[answered]===q.right)score++;quiz()});
+    if($("#nq"))$("#nq").onclick=()=>{qi++;answered=null;quiz()};
+  }
+  $("#fsel").onchange=e=>go("quiz",e.target.value);
+}
+
+function list(){
+  main.innerHTML=`<div class="card"><h2>阅读清单 Reading List</h2><p class="mute">来自 Bruin Learn 的 eReserve 模块。PDF 原文请登录 Bruin Learn 获取（有版权，这里不提供）。</p>
+  <table><tr><th></th><th>Author / Title</th><th>Unit</th></tr>
+  ${UNITS.flatMap(u=>u.readings.map(r=>`<tr><td><input type="checkbox" data-r="${esc(r.t)}" ${read[r.t]?"checked":""}></td><td><b>${esc(r.a)}</b><br>${esc(r.t)} <span class="mute">${esc(r.src)}</span></td><td class="mute">${esc(u.zh)}</td></tr>`)).join("")}
+  ${UNITS.map(u=>`<tr><td></td><td><b>Ritzer &amp; Goodman</b><br>${esc(u.ritzer.replace("Ritzer & Goodman, ",""))}</td><td class="mute">${esc(u.zh)}</td></tr>`).filter((x,i,a)=>a.indexOf(x)===i).join("")}
+  </table></div>`;
+  main.querySelectorAll("[data-r]").forEach(b=>b.onchange=()=>{read[b.dataset.r]=b.checked;store.set("read",read)});
+}
+
+setLang(store.get("lang",""));
+render();
+</script>
+</body>
+</html>
